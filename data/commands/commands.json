@@ -1,0 +1,37 @@
+[
+  {
+    "id": "move",
+    "display_name": "Move",
+    "target_mode": "region",
+    "preset": true,
+    "arg_schema": []
+  },
+  {
+    "id": "attack",
+    "display_name": "Attack",
+    "target_mode": "region_or_entity",
+    "preset": true,
+    "arg_schema": []
+  },
+  {
+    "id": "defend",
+    "display_name": "Defend",
+    "target_mode": "region",
+    "preset": true,
+    "arg_schema": []
+  },
+  {
+    "id": "hold",
+    "display_name": "Hold",
+    "target_mode": "none",
+    "preset": true,
+    "arg_schema": []
+  },
+  {
+    "id": "stop",
+    "display_name": "Stop",
+    "target_mode": "none",
+    "preset": true,
+    "arg_schema": []
+  }
+]

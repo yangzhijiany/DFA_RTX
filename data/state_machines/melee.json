@@ -1,0 +1,250 @@
+{
+  "initial_state": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "name": "Idle",
+      "actions": [
+        {
+          "type": "idle",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "move",
+      "name": "Move",
+      "actions": [
+        {
+          "type": "move_to_region",
+          "params": {
+            "region": "command.target"
+          }
+        }
+      ]
+    },
+    {
+      "id": "attack",
+      "name": "Attack",
+      "actions": [
+        {
+          "type": "move_to_region",
+          "params": {
+            "region": "command.target"
+          }
+        },
+        {
+          "type": "attack_nearest",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "defend",
+      "name": "Defend",
+      "actions": [
+        {
+          "type": "move_to_region",
+          "params": {
+            "region": "command.target"
+          }
+        },
+        {
+          "type": "attack_nearest",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "engage",
+      "name": "Engage",
+      "actions": [
+        {
+          "type": "attack_nearest",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "retreat",
+      "name": "Retreat",
+      "actions": [
+        {
+          "type": "retreat_to_base",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "actions": [
+        {
+          "type": "finish_command",
+          "params": {}
+        }
+      ]
+    }
+  ],
+  "transitions": [
+    {
+      "id": "low_hp",
+      "from": "idle",
+      "to": "retreat",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": {
+        "type": "hp_below",
+        "params": {
+          "percent": 25
+        }
+      },
+      "priority": 20
+    },
+    {
+      "id": "idle_engage",
+      "from": "idle",
+      "to": "engage",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": {
+        "type": "enemy_in_range",
+        "params": {
+          "radius": 110
+        }
+      },
+      "priority": 12
+    },
+    {
+      "id": "idle_move",
+      "from": "idle",
+      "to": "move",
+      "trigger": {
+        "type": "command",
+        "name": null,
+        "command_type": "move"
+      },
+      "condition": null,
+      "priority": 10
+    },
+    {
+      "id": "idle_attack",
+      "from": "idle",
+      "to": "attack",
+      "trigger": {
+        "type": "command",
+        "name": null,
+        "command_type": "attack"
+      },
+      "condition": null,
+      "priority": 11
+    },
+    {
+      "id": "idle_defend",
+      "from": "idle",
+      "to": "defend",
+      "trigger": {
+        "type": "command",
+        "name": null,
+        "command_type": "defend"
+      },
+      "condition": null,
+      "priority": 10
+    },
+    {
+      "id": "engage_idle",
+      "from": "engage",
+      "to": "idle",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": {
+        "type": "no_enemy_in_range",
+        "params": {
+          "radius": 120
+        }
+      },
+      "priority": 8
+    },
+    {
+      "id": "move_done",
+      "from": "move",
+      "to": "done",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": {
+        "type": "arrived",
+        "params": {}
+      },
+      "priority": 8
+    },
+    {
+      "id": "attack_done",
+      "from": "attack",
+      "to": "done",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": {
+        "type": "arrived",
+        "params": {}
+      },
+      "priority": 1
+    },
+    {
+      "id": "retreat_idle",
+      "from": "retreat",
+      "to": "idle",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": {
+        "type": "arrived",
+        "params": {}
+      },
+      "priority": 8
+    },
+    {
+      "id": "defend_idle",
+      "from": "defend",
+      "to": "idle",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": {
+        "type": "no_command",
+        "params": {}
+      },
+      "priority": 1
+    },
+    {
+      "id": "done_idle",
+      "from": "done",
+      "to": "idle",
+      "trigger": {
+        "type": "tick",
+        "name": null,
+        "command_type": null
+      },
+      "condition": null,
+      "priority": 1
+    }
+  ]
+}
